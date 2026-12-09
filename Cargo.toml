@@ -1,0 +1,28 @@
+[package]
+name = "generic-staking"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "A generic CW20 staking contract with proportional, time-based rewards and immediate unstaking."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "schema"
+path = "schema.rs"
+required-features = ["schema"]
+
+[features]
+default = []
+schema = []
+
+[dependencies]
+cosmwasm-schema = "2.2.2"
+cosmwasm-std = "2.2.2"
+cw20 = "2.0.0"
+cw-storage-plus = "2.0.0"
+thiserror = "1.0"
+
+[dev-dependencies]
+cosmwasm-schema = "2.2.2"
